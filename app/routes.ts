@@ -10,4 +10,5 @@ export const routes = route({
   batchVsFlow: '/batch-vs-flow',
   bessemer: '/bessemer',
   cheapestTon: '/cheapest-ton',
+  wrightsLaw: '/wrights-law',
 })

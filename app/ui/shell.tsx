@@ -30,13 +30,14 @@ export interface LabMeta {
     | 'batch-vs-flow'
     | 'bessemer'
     | 'cheapest-ton'
+    | 'wrights-law'
   href: string
   id: string
   code: string
   short: string
   name: string
   sub: string
-  schema: 'jar' | 'chart' | 'line' | 'parallel' | 'converter' | 'ledger'
+  schema: 'jar' | 'chart' | 'line' | 'parallel' | 'converter' | 'ledger' | 'curve'
   fig: string
   source: string
   est: string
@@ -120,6 +121,19 @@ export const LABS: LabMeta[] = [
     fig: 'Fig. 6.0 — The trade-off has no right answer',
     source: 'Potter, Origins of Efficiency',
     est: '6 min',
+  },
+  {
+    slug: 'wrights-law',
+    href: '/wrights-law',
+    id: '07',
+    code: 'WL-007',
+    short: "Wright's Law",
+    name: "Wright's Law Lab",
+    sub: 'Every doubling of output cuts cost a fixed percent. Run the ramp; watch the line refuse to flatten.',
+    schema: 'curve',
+    fig: 'Fig. 7.0 — Learning curve',
+    source: 'Wright, 1936 · Potter',
+    est: '7 min',
   },
 ]
 
