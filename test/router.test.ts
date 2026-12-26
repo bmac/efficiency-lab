@@ -1,6 +1,7 @@
-import { describe, it } from 'node:test'
+import { after, describe, it } from 'node:test'
 import * as assert from 'node:assert/strict'
 
+import { assets } from '../app/assets.ts'
 import { router } from '../app/router.ts'
 import { routes } from '../app/routes.ts'
 
@@ -13,6 +14,9 @@ async function get(href: string): Promise<{ status: number; body: string }> {
 }
 
 describe('router', () => {
+  // The asset server watches files, which keeps the process alive until closed.
+  after(() => assets.close())
+
   it('GET / returns the lab index', async () => {
     let { status, body } = await get(routes.home.href())
     assert.equal(status, 200)
