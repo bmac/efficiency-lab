@@ -71,6 +71,13 @@ describe('router', () => {
     assert.match(body, /1910/)
   })
 
+  it('GET /wrights-law renders the learning-curve lab', async () => {
+    let { status, body } = await get(routes.wrightsLaw.href())
+    assert.equal(status, 200)
+    assert.match(body, /WL-007/)
+    assert.match(body, /Learning rate/i)
+  })
+
   it('GET /unknown returns 404', async () => {
     let response = await router.fetch(new Request(ORIGIN + '/does-not-exist'))
     assert.equal(response.status, 404)

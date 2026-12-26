@@ -20,6 +20,7 @@ export const assets = createAssetServer({
     'app/controllers/batch-vs-flow/**',
     'app/controllers/bessemer/**',
     'app/controllers/cheapest-ton/**',
+    'app/controllers/wrights-law/**',
     'node_modules/**',
   ],
   deny: ['app/**/*.server.*'],
