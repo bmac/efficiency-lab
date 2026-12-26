@@ -5,6 +5,7 @@ import { batchVsFlow } from './controllers/batch-vs-flow/controller.tsx'
 import { bessemer } from './controllers/bessemer/controller.tsx'
 import { cheapestTon } from './controllers/cheapest-ton/controller.tsx'
 import { favicon } from './controllers/favicon.tsx'
+import { governor } from './controllers/governor/controller.tsx'
 import { home } from './controllers/home.tsx'
 import { pinFactory } from './controllers/pin-factory/controller.tsx'
 import { redBeads } from './controllers/red-beads/controller.tsx'
@@ -28,3 +29,4 @@ router.map(routes.batchVsFlow, batchVsFlow)
 router.map(routes.bessemer, bessemer)
 router.map(routes.cheapestTon, cheapestTon)
 router.map(routes.wrightsLaw, wrightsLaw)
+router.map(routes.governor, governor)

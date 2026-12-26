@@ -78,6 +78,14 @@ describe('router', () => {
     assert.match(body, /Learning rate/i)
   })
 
+  it('GET /governor renders the still', async () => {
+    let { status, body } = await get(routes.governor.href())
+    assert.equal(status, 200)
+    assert.match(body, /GV-008/)
+    assert.match(body, /Start shift/)
+    assert.match(body, /Shift ledger/)
+  })
+
   it('GET /unknown returns 404', async () => {
     let response = await router.fetch(new Request(ORIGIN + '/does-not-exist'))
     assert.equal(response.status, 404)

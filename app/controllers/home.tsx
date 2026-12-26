@@ -349,6 +349,34 @@ function CatalogSchema() {
         </svg>
       )
     }
+    if (kind === 'loop') {
+      return (
+        <svg viewBox="0 0 110 60" mix={schemaSvgStyle}>
+          {[
+            [6, 'BURN'],
+            [42, 'STILL'],
+            [78, 'READ'],
+          ].map(([x, label]) => (
+            <g key={`lp-${label}`}>
+              <rect x={x} y="12" width="26" height="16" fill="none" stroke={T.ink} stroke-width="0.8" />
+              <text
+                x={Number(x) + 13}
+                y="22"
+                text-anchor="middle"
+                font-size="6"
+                font-family="IBM Plex Mono"
+                fill={T.ink}
+              >
+                {label}
+              </text>
+            </g>
+          ))}
+          <path d="M 32 20 H 42 M 68 20 H 78" stroke={T.ink} stroke-width="0.8" />
+          <path d="M 91 28 V 48 H 19 V 31" fill="none" stroke={T.accent} stroke-width="1.4" />
+          <path d="M 16 33 L 19 28 L 22 33 Z" fill={T.accent} />
+        </svg>
+      )
+    }
     if (kind === 'curve') {
       // A descending learning curve — the line that refuses to flatten.
       return (

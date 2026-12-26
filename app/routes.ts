@@ -11,4 +11,5 @@ export const routes = route({
   bessemer: '/bessemer',
   cheapestTon: '/cheapest-ton',
   wrightsLaw: '/wrights-law',
+  governor: '/governor',
 })

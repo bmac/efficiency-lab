@@ -21,6 +21,7 @@ export const assets = createAssetServer({
     'app/controllers/bessemer/**',
     'app/controllers/cheapest-ton/**',
     'app/controllers/wrights-law/**',
+    'app/controllers/governor/**',
     'node_modules/**',
   ],
   deny: ['app/**/*.server.*'],
