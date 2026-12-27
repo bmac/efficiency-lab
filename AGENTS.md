@@ -39,7 +39,7 @@ Then register it:
 2. `app/router.ts`: the handler.
 3. `app/assets.ts`: allow the lab's folder, plus any new shared module it imports. Without this the page still renders and its route test still passes, but nothing on it works in the browser.
 4. `app/ui/shell.tsx`: the slug type and an entry in `LABS`. Take the next free sheet number and use it for the lab's figure numbers too.
-5. `app/controllers/home.tsx`: catalog art for a new `schema` value in `CatalogSchema`. Without it the card silently shows the five-station art.
+5. `app/controllers/home.tsx`: catalog art for a new `schema` value in `CatalogSchema`. The typecheck fails until it has one.
 6. `test/router.test.ts`: a check that the page renders.
 
 ## Simulations

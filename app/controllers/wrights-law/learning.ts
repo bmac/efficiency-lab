@@ -109,7 +109,7 @@ export const SCENARIO_PRESETS: readonly ScenarioPreset[] = [
   {
     id: 'dram',
     name: 'DRAM cost per bit',
-    blurb: 'Semiconductors, 1971–2010. A brutal ~70% — the steepest line in the book.',
+    blurb: 'Semiconductors, 1971–2010. A brutal ~70% — the steepest line on this sheet.',
     config: { learningRate: 0.7, firstUnitCost: 100, productionRate: 150 },
   },
 ]
@@ -117,6 +117,10 @@ export const SCENARIO_PRESETS: readonly ScenarioPreset[] = [
 export interface HistoricalSeries {
   id: string
   label: string
+  /** Short name drawn beside the line. */
+  short: string
+  /** SVG dash pattern, so the lines can be told apart without color. */
+  dash: string
   learningRate: number
   /** How many cumulative-output doublings the real series spanned. */
   doublings: number
@@ -126,9 +130,9 @@ export interface HistoricalSeries {
 // rate) and how far it ran. Drawn normalised: every series starts at cost 1.0
 // at its first unit, so the chart shows pure *shape*, not absolute dollars.
 export const HISTORICAL_SERIES: readonly HistoricalSeries[] = [
-  { id: 'solar', label: 'Solar PV · 1975–2021', learningRate: 0.8, doublings: 26 },
-  { id: 'model-t', label: 'Ford Model T · 1909–1923', learningRate: 0.85, doublings: 8 },
-  { id: 'dram', label: 'DRAM · 1971–2010', learningRate: 0.7, doublings: 20 },
+  { id: 'solar', label: 'Solar PV · 1975–2021', short: 'Solar', dash: '9 3', learningRate: 0.8, doublings: 26 },
+  { id: 'model-t', label: 'Ford Model T · 1909–1923', short: 'Model T', dash: '2 3', learningRate: 0.85, doublings: 8 },
+  { id: 'dram', label: 'DRAM · 1971–2010', short: 'DRAM', dash: '9 3 2 3', learningRate: 0.7, doublings: 20 },
 ]
 
 export function learningExponent(learningRate: number): number {

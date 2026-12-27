@@ -267,9 +267,10 @@ export const WrightsLawLab = clientEntry(
                 <div mix={noteStyle}>
                   The linear chart on the right will, given a long enough run, appear to flatten
                   into a floor. It is lying. The log-log chart on the left shows the same data
-                  falling at the same slope it always had. The book is blunt about this: the line
-                  has never been observed to stop. Every business plan that drew the asymptote was
-                  wrong, and in the same direction.
+                  falling at the same slope it always had. Real curves carry no
+                  guarantee: Wright's Law is a pattern in the record, not a law of nature. But a
+                  line that looks flat on a linear chart is no evidence that the learning has
+                  stopped.
                 </div>
               </Panel>
             </aside>

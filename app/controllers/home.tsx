@@ -349,6 +349,32 @@ function CatalogSchema() {
         </svg>
       )
     }
+    if (kind === 'converter') {
+      // A Bessemer converter mid-blow: air in at the base, flame at the mouth.
+      return (
+        <svg viewBox="0 0 110 60" mix={schemaSvgStyle}>
+          <path d="M 49 15 Q 47 7 55 1 Q 63 7 61 15 Z" fill={T.accent} />
+          <path
+            d="M 48 16 H 62 L 72 30 Q 74 46 64 49 H 46 Q 36 46 38 30 Z"
+            fill="none"
+            stroke={T.ink}
+            stroke-width="1"
+          />
+          <path d="M 39 36 H 71 Q 71 45 63 47 H 47 Q 39 45 39 36 Z" fill={T.accent} opacity="0.75" />
+          <path
+            d="M 26 54 V 32 H 38 M 84 54 V 32 H 72 M 20 54 H 32 M 78 54 H 90"
+            fill="none"
+            stroke={T.ink}
+            stroke-width="0.8"
+          />
+          <path
+            d="M 49 58 V 51 M 55 58 V 51 M 61 58 V 51"
+            stroke={T.ink}
+            stroke-width="0.8"
+          />
+        </svg>
+      )
+    }
     if (kind === 'loop') {
       return (
         <svg viewBox="0 0 110 60" mix={schemaSvgStyle}>
@@ -412,6 +438,8 @@ function CatalogSchema() {
         </svg>
       )
     }
+    // Fails the typecheck when a schema above has no drawing of its own.
+    kind satisfies 'line'
     return (
       <svg viewBox="0 0 110 60" mix={schemaSvgStyle}>
         {[0, 1, 2, 3, 4].map((i) => (
