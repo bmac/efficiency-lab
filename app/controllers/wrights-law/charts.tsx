@@ -205,25 +205,50 @@ export function ShapeChart(
               {d}
             </text>
           ))}
-          {showHistorical &&
-            series.map((s) => (
-              <path
-                key={`h-${s.id}`}
-                d={straightLine(s.learningRate, s.doublings)}
-                fill="none"
-                stroke={T.ink}
-                stroke-width="1.1"
-                stroke-dasharray="4 3"
-                opacity="0.45"
-              />
-            ))}
-          {history.length > 1 && <path d={userPath} fill="none" stroke={T.accent} stroke-width="2" />}
+          <g>
+            {history.length > 1 && (
+              <path d={userPath} fill="none" stroke={T.accent} stroke-width="3" opacity="0.8" />
+            )}
+          </g>
+          {/* Drawn over the run, so a matching curve stays visible on top of it. */}
+          <g>
+            {showHistorical &&
+              series.map((s) => {
+                let endX = sx(s.doublings)
+                let endY = sy(Math.pow(s.learningRate, s.doublings))
+                let atEdge = endX > W - 80
+                return (
+                  <g key={`h-${s.id}`}>
+                    <path
+                      d={straightLine(s.learningRate, s.doublings)}
+                      fill="none"
+                      stroke={T.ink}
+                      stroke-width="1.2"
+                      stroke-dasharray={s.dash}
+                      opacity="0.75"
+                    />
+                    <circle cx={endX} cy={endY} r="2.5" fill={T.ink} />
+                    <text
+                      x={atEdge ? endX : endX + 5}
+                      y={atEdge ? endY - 18 : endY - 7}
+                      text-anchor={atEdge ? 'end' : 'start'}
+                      mix={seriesLabelStyle}
+                    >
+                      {s.short}
+                    </text>
+                  </g>
+                )
+              })}
+          </g>
         </svg>
         {showHistorical && (
           <div mix={legendStyle}>
             {series.map((s) => (
               <span key={`lg-${s.id}`} mix={legendItemStyle}>
-                <span mix={legendDashStyle} /> {s.label} · {Math.round(s.learningRate * 100)}%
+                <svg width="26" height="6" aria-hidden="true">
+                  <line x1="0" y1="3" x2="26" y2="3" stroke={T.ink} stroke-width="1.5" stroke-dasharray={s.dash} />
+                </svg>{' '}
+                {s.label} · {Math.round(s.learningRate * 100)}%
               </span>
             ))}
             <span mix={legendItemStyle}>
@@ -285,6 +310,14 @@ const tickStyle = css({
   letterSpacing: '0.04em',
 })
 
+const seriesLabelStyle = css({
+  fontSize: '9px',
+  fontWeight: 700,
+  fontFamily: 'inherit',
+  fill: T.ink,
+  '@media (max-width: 720px)': { fontSize: '14px' },
+})
+
 const legendStyle = css({
   display: 'flex',
   flexWrap: 'wrap',
@@ -297,12 +330,11 @@ const legendStyle = css({
 
 const legendItemStyle = css({ display: 'flex', alignItems: 'center', gap: '5px' })
 
-const legendDashBase = {
+const legendLineBase = {
   display: 'inline-block',
   width: '14px',
   height: '0',
   verticalAlign: 'middle',
 } as const
 
-const legendDashStyle = css({ ...legendDashBase, borderTop: `1.5px dashed ${T.ink}`, opacity: 0.6 })
-const legendSolidStyle = css({ ...legendDashBase, borderTop: `2px solid ${T.accent}` })
+const legendSolidStyle = css({ ...legendLineBase, borderTop: `2px solid ${T.accent}` })
