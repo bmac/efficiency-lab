@@ -31,13 +31,14 @@ export interface LabMeta {
     | 'bessemer'
     | 'cheapest-ton'
     | 'wrights-law'
+    | 'governor'
   href: string
   id: string
   code: string
   short: string
   name: string
   sub: string
-  schema: 'jar' | 'chart' | 'line' | 'parallel' | 'converter' | 'ledger' | 'curve'
+  schema: 'jar' | 'chart' | 'line' | 'parallel' | 'converter' | 'ledger' | 'curve' | 'loop'
   fig: string
   source: string
   est: string
@@ -134,6 +135,19 @@ export const LABS: LabMeta[] = [
     fig: 'Fig. 7.0 — Learning curve',
     source: 'Wright, 1936 · Potter',
     est: '7 min',
+  },
+  {
+    slug: 'governor',
+    href: '/governor',
+    id: '08',
+    code: 'GV-008',
+    short: 'The Governor',
+    name: 'The Governor',
+    sub: 'Run a gasoline still by hand. Then bolt on a feedback loop and watch it beat your best shift.',
+    schema: 'loop',
+    fig: 'Fig. 8.0 — Closed loop',
+    source: 'Potter, Origins of Efficiency',
+    est: '8 min',
   },
 ]
 
